@@ -1,0 +1,16 @@
+<div class="theme-toggle-container">
+  <button 
+    (click)="toggleTheme()" 
+    class="theme-toggle-btn"
+    [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+    type="button"
+  >
+    <div class="toggle-switch" [class.active]="isDarkMode">
+      <div class="toggle-knob">
+        <span class="material-icons toggle-icon">{{ isDarkMode ? 'brightness_3' : 'wb_sunny' }}</span>
+      </div>
+    </div>
+  </button>
+  <span class="theme-label">{{ isDarkMode ? 'Dark' : 'Light' }}</span>
+</div>
+

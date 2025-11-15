@@ -1,0 +1,53 @@
+<div class="export-share">
+  <button
+    class="export-share__button"
+    (click)="toggleMenu()"
+    [attr.aria-label]="'export.title' | translate"
+    [attr.aria-expanded]="isOpen"
+    type="button"
+  >
+    <span class="material-icons">download</span>
+    <span class="export-share__button-text">{{ 'export.title' | translate }}</span>
+    <span class="material-icons export-share__arrow" [class.open]="isOpen">expand_more</span>
+  </button>
+
+  @if (isOpen) {
+    <div class="export-share__menu" [class.open]="isOpen">
+      <button
+        class="export-share__menu-item"
+        (click)="onExportPDF()"
+        [disabled]="isExporting"
+        type="button"
+      >
+        <span class="material-icons">picture_as_pdf</span>
+        <span>{{ 'export.pdf' | translate }}</span>
+        @if (isExporting) {
+          <span class="export-share__loading">
+            <span class="material-icons">hourglass_empty</span>
+          </span>
+        }
+      </button>
+
+    <button
+      class="export-share__menu-item"
+      (click)="onExportCSV()"
+      type="button"
+    >
+      <span class="material-icons">table_chart</span>
+      <span>{{ 'export.csv' | translate }}</span>
+    </button>
+
+    <div class="export-share__divider"></div>
+
+    <button
+      class="export-share__menu-item"
+      (click)="onPrint()"
+      type="button"
+    >
+      <span class="material-icons">print</span>
+      <span>{{ 'export.print' | translate }}</span>
+    </button>
+    </div>
+  }
+</div>
+

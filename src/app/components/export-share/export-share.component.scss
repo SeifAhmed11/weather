@@ -1,0 +1,151 @@
+.export-share {
+  position: relative;
+}
+
+.export-share__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--input-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition-theme), all 0.3s ease;
+  box-shadow: 0 2px 8px var(--shadow);
+
+  &:hover {
+    background: var(--card-bg);
+    box-shadow: 0 4px 12px var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.export-share__button-text {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.export-share__arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.export-share__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--shadow);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+
+  &.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  [dir="rtl"] & {
+    right: auto;
+    left: 0;
+  }
+}
+
+.export-share__menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition-theme), all 0.2s ease;
+  text-align: left;
+
+  [dir="rtl"] & {
+    text-align: right;
+  }
+
+  .material-icons {
+    font-size: 20px;
+    color: var(--text-secondary);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--input-bg);
+    transform: translateX(4px);
+
+    [dir="rtl"] & {
+      transform: translateX(-4px);
+    }
+
+    .material-icons {
+      color: var(--text-primary);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.export-share__divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 8px 0;
+}
+
+.export-share__loading {
+  margin-left: auto;
+  animation: spin 1s linear infinite;
+
+  .material-icons {
+    font-size: 16px;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .export-share__menu {
+    min-width: 180px;
+  }
+}
+

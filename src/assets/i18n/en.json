@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "close": "Close",
+    "search": "Search",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "details": "Details"
+  },
+  "weather": {
+    "dashboard": {
+      "title": "Weather Dashboard",
+      "subtitle": "View weather conditions for all cities",
+      "loading": "Loading weather data...",
+      "error": "Failed to load weather data",
+      "errorMessage": "Unable to fetch weather information. Please try again later.",
+      "noResults": "No results found",
+      "noResultsHint": "Try searching with different keywords",
+      "clickForDetails": "Click for details"
+    },
+    "search": {
+      "placeholder": "Search for a city...",
+      "ariaLabel": "Search for a city",
+      "clearAriaLabel": "Clear search"
+    },
+    "datePicker": {
+      "label": "Select Date",
+      "ariaLabel": "Select date to view weather"
+    },
+    "temperature": {
+      "label": "Unit:",
+      "celsius": "Celsius",
+      "fahrenheit": "Fahrenheit",
+      "switchToCelsius": "Switch to Celsius",
+      "switchToFahrenheit": "Switch to Fahrenheit",
+      "unit": {
+        "celsius": "°C",
+        "fahrenheit": "°F"
+      }
+    },
+    "card": {
+      "humidity": "Humidity",
+      "date": "Date",
+      "clickForDetails": "Click for details"
+    },
+    "modal": {
+      "closeAriaLabel": "Close modal",
+      "humidity": "Humidity:",
+      "temperatureForecast": "Temperature Forecast",
+      "dailyBreakdown": "Daily Breakdown"
+    },
+    "darkMode": {
+      "light": "Light",
+      "dark": "Dark",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode"
+    }
+  },
+  "pagination": {
+    "showing": "Showing {{start}} - {{end}} of {{total}} cities",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "goToPage": "Go to page {{page}}",
+    "itemsPerPage": "Items per page",
+    "firstPage": "First page",
+    "lastPage": "Last page"
+  },
+  "export": {
+    "title": "Export",
+    "pdf": "Export PDF",
+    "csv": "Export CSV",
+    "screenshot": "Take Screenshot",
+    "print": "Print",
+    "share": "Share",
+    "copyLink": "Copy Link",
+    "generating": "Generating...",
+    "success": "Export successful!",
+    "failed": "Export failed",
+    "downloading": "Downloading..."
+  },
+  "share": {
+    "title": "Share Weather",
+    "viaEmail": "Share via Email",
+    "copyText": "Copy as Text",
+    "copied": "Copied to clipboard!",
+    "notSupported": "Share not supported in this browser"
+  },
+  "comparison": {
+    "title": "Compare Cities",
+    "select": "Select cities to compare",
+    "selected": "{{count}} cities selected",
+    "maxReached": "Maximum {{max}} cities",
+    "add": "Add to Comparison",
+    "remove": "Remove from Comparison",
+    "compareNow": "Compare Now",
+    "clearAll": "Clear All",
+    "temperatureChart": "Temperature Comparison",
+    "humidityChart": "Humidity Comparison",
+    "comparisonTable": "Detailed Comparison",
+    "insights": "Insights & Analysis",
+    "hottest": "Hottest",
+    "coolest": "Coolest",
+    "mostHumid": "Most Humid",
+    "leastHumid": "Least Humid",
+    "tempRange": "Temperature Range",
+    "average": "Average",
+    "back": "Back to Dashboard",
+    "exportComparison": "Export Comparison",
+    "noSelection": "Select at least 2 cities to compare",
+    "city": "City",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "status": "Status",
+    "date": "Date"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "added": "Added to favorites!",
+    "removed": "Removed from favorites",
+    "showOnly": "Show favorites only",
+    "showAll": "Show all cities",
+    "count": "{{count}} favorites",
+    "emptyTitle": "No favorites yet",
+    "emptyMessage": "Click the star icon on any city to save it here",
+    "clearAll": "Clear all favorites",
+    "clearConfirm": "Remove all favorites?",
+    "maxReached": "Maximum {{max}} favorites reached",
+    "manage": "Manage favorites",
+    "sortBy": "Sort by",
+    "recent": "Recently added",
+    "alphabetical": "A-Z",
+    "hottest": "Hottest first",
+    "coolest": "Coolest first",
+    "custom": "Custom order",
+    "stats": "Favorites Statistics",
+    "browse": "Browse Cities"
+  },
+  "ERRORS": {
+    "TITLE": {
+      "ERROR": "Error",
+      "SUCCESS": "Success",
+      "WARNING": "Warning",
+      "INFO": "Information"
+    },
+    "NETWORK": {
+      "NO_CONNECTION": "No internet connection. Please check your network.",
+      "OFFLINE": "You are currently offline",
+      "ONLINE": "You are back online!",
+      "TIMEOUT": "Request took too long. Please try again."
+    },
+    "SERVER": {
+      "UNAVAILABLE": "Server is temporarily unavailable. Please try again later.",
+      "ERROR_500": "Internal server error",
+      "ERROR_502": "Bad gateway",
+      "ERROR_503": "Service unavailable",
+      "ERROR_504": "Gateway timeout"
+    },
+    "CLIENT": {
+      "BAD_REQUEST": "Invalid request. Please try again.",
+      "UNAUTHORIZED": "Session expired. Please refresh the page.",
+      "FORBIDDEN": "You don't have permission to access this.",
+      "NOT_FOUND": "The requested data was not found.",
+      "TOO_MANY_REQUESTS": "Too many requests. Please try again later."
+    },
+    "UNKNOWN": "An unexpected error occurred. Please try again.",
+    "ACTIONS": {
+      "RETRY": "Retry",
+      "DISMISS": "Dismiss",
+      "REFRESH": "Refresh",
+      "CLOSE": "Close"
+    },
+    "RETRY_INFO": "Retrying ({{attempt}} of {{max}})"
+  }
+}
+

@@ -1,0 +1,169 @@
+@if (isOpen) {
+<div
+  class="comparison-modal-overlay"
+  [class.comparison-modal-overlay--open]="isOpen"
+  (click)="onBackdropClick($event)"
+>
+  <div class="comparison-modal" (click)="$event.stopPropagation()">
+    <div class="comparison-modal__header">
+      <button
+        class="comparison-modal__back-btn"
+        (click)="closeModal()"
+        [attr.aria-label]="'comparison.back' | translate"
+        type="button"
+      >
+        <span class="material-icons">arrow_back</span>
+      </button>
+      <h2 class="comparison-modal__title">
+        <span class="material-icons">compare_arrows</span>
+        {{ 'comparison.title' | translate }}
+      </h2>
+      <button
+        class="comparison-modal__close-btn"
+        (click)="closeModal()"
+        [attr.aria-label]="'common.close' | translate"
+        type="button"
+      >
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    @if (comparisonData.length >= 2) {
+    <div class="comparison-modal__content">
+      <!-- Charts Section -->
+      <div class="comparison-modal__charts">
+        <div class="comparison-modal__chart-container">
+          <h3 class="comparison-modal__chart-title">
+            <span class="material-icons">show_chart</span>
+            {{ 'comparison.temperatureChart' | translate }}
+          </h3>
+          <div class="comparison-modal__chart-wrapper">
+            <canvas #tempChartCanvas></canvas>
+          </div>
+        </div>
+
+        <div class="comparison-modal__chart-container">
+          <h3 class="comparison-modal__chart-title">
+            <span class="material-icons">water_drop</span>
+            {{ 'comparison.humidityChart' | translate }}
+          </h3>
+          <div class="comparison-modal__chart-wrapper">
+            <canvas #humidityChartCanvas></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights Section -->
+      <div class="comparison-modal__insights">
+        <h3 class="comparison-modal__insights-title">
+          <span class="material-icons">insights</span>
+          {{ 'comparison.insights' | translate }}
+        </h3>
+        <div class="comparison-modal__insights-grid">
+          @for (insight of insights; track insight.type) {
+            <div
+              class="comparison-modal__insight-item"
+              [class.comparison-modal__insight-item--hottest]="insight.type === 'hottest'"
+              [class.comparison-modal__insight-item--coolest]="insight.type === 'coolest'"
+            >
+              <div class="comparison-modal__insight-label">
+                @if (insight.type === 'hottest') {
+                  <span class="material-icons">whatshot</span>
+                }
+                @if (insight.type === 'coolest') {
+                  <span class="material-icons">ac_unit</span>
+                }
+                @if (insight.type === 'mostHumid') {
+                  <span class="material-icons">water_drop</span>
+                }
+                @if (insight.type === 'leastHumid') {
+                  <span class="material-icons">opacity</span>
+                }
+                @if (insight.type === 'range') {
+                  <span class="material-icons">trending_up</span>
+                }
+                @if (insight.type === 'average') {
+                  <span class="material-icons">calculate</span>
+                }
+                {{ insight.label }}
+              </div>
+              <div class="comparison-modal__insight-value">
+                {{ insight.value }}
+                @if (insight.city) {
+                  <span class="comparison-modal__insight-city"> - {{ insight.city }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-modal__table-section">
+        <h3 class="comparison-modal__table-title">
+          <span class="material-icons">table_chart</span>
+          {{ 'comparison.comparisonTable' | translate }}
+        </h3>
+        <div class="comparison-modal__table-wrapper">
+          <table class="comparison-modal__table">
+            <thead>
+              <tr>
+                <th (click)="sortTable('city')" class="comparison-modal__table-header comparison-modal__table-header--sortable">
+                  <span>{{ 'comparison.city' | translate }}</span>
+                  <span class="material-icons comparison-modal__sort-icon">{{ getSortedIcon('city') }}</span>
+                </th>
+                <th (click)="sortTable('temperature')" class="comparison-modal__table-header comparison-modal__table-header--sortable">
+                  <span>{{ 'comparison.temperature' | translate }}</span>
+                  <span class="material-icons comparison-modal__sort-icon">{{ getSortedIcon('temperature') }}</span>
+                </th>
+                <th (click)="sortTable('humidity')" class="comparison-modal__table-header comparison-modal__table-header--sortable">
+                  <span>{{ 'comparison.humidity' | translate }}</span>
+                  <span class="material-icons comparison-modal__sort-icon">{{ getSortedIcon('humidity') }}</span>
+                </th>
+                <th class="comparison-modal__table-header">
+                  <span>{{ 'comparison.status' | translate }}</span>
+                </th>
+                <th class="comparison-modal__table-header">
+                  <span>{{ 'comparison.date' | translate }}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (data of comparisonData; track data.city) {
+                <tr class="comparison-modal__table-row">
+                  <td class="comparison-modal__table-cell comparison-modal__table-cell--city">
+                    <strong>{{ data.city }}</strong>
+                  </td>
+                  <td class="comparison-modal__table-cell comparison-modal__table-cell--temp">
+                    {{ getFormattedTemperature(data) }}
+                  </td>
+                  <td class="comparison-modal__table-cell comparison-modal__table-cell--humidity">
+                    {{ data.humidity }}%
+                  </td>
+                  <td class="comparison-modal__table-cell comparison-modal__table-cell--status">
+                    <span class="comparison-modal__status-badge" [class.comparison-modal__status-badge--hot]="data.status === 'Hot' || data.status === 'Very Hot'">
+                      {{ data.status }}
+                    </span>
+                  </td>
+                  <td class="comparison-modal__table-cell comparison-modal__table-cell--date">
+                    {{ data.date }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    }
+
+    @if (comparisonData.length < 2) {
+      <div class="comparison-modal__empty">
+        <span class="material-icons">compare_arrows</span>
+        <p>{{ 'comparison.noSelection' | translate }}</p>
+      </div>
+    }
+  </div>
+</div>
+}
+

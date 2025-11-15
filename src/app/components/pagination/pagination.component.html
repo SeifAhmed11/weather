@@ -1,0 +1,70 @@
+@if (totalPages > 1) {
+<div class="pagination">
+  <div class="pagination__info">
+    <span class="pagination__info-text">
+      {{ 'pagination.showing' | translate: {start: startIndex, end: endIndex, total: totalItems} }}
+    </span>
+  </div>
+
+  <div class="pagination__controls">
+    <button
+      class="pagination__button pagination__button--prev"
+      (click)="previousPage()"
+      [disabled]="currentPage === 1"
+      [attr.aria-label]="'pagination.previous' | translate"
+      type="button"
+    >
+      <span class="material-icons">chevron_left</span>
+      <span class="pagination__button-text">{{ 'pagination.previous' | translate }}</span>
+    </button>
+
+    <div class="pagination__pages">
+      @for (page of pageNumbers; track page) {
+        <button
+          class="pagination__button pagination__button--page"
+          [class.pagination__button--active]="isCurrentPage(page)"
+          [class.pagination__button--ellipsis]="isEllipsis(page)"
+          (click)="onPageClick(page)"
+          [disabled]="isEllipsis(page) || isCurrentPage(page)"
+          [attr.aria-label]="isEllipsis(page) ? '' : ('pagination.goToPage' | translate: {page: page})"
+          [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
+          type="button"
+        >
+          {{ page }}
+        </button>
+      }
+    </div>
+
+    <button
+      class="pagination__button pagination__button--next"
+      (click)="nextPage()"
+      [disabled]="currentPage === totalPages"
+      [attr.aria-label]="'pagination.next' | translate"
+      type="button"
+    >
+      <span class="pagination__button-text">{{ 'pagination.next' | translate }}</span>
+      <span class="material-icons">chevron_right</span>
+    </button>
+  </div>
+
+  @if (showItemsPerPageSelector) {
+  <div class="pagination__items-per-page">
+    <label class="pagination__items-label">
+      {{ 'pagination.itemsPerPage' | translate }}:
+    </label>
+    <select
+      class="pagination__items-select"
+      [value]="itemsPerPage"
+      (change)="onItemsPerPageChange(+$any($event.target).value)"
+      [attr.aria-label]="'pagination.itemsPerPage' | translate"
+    >
+      <option value="8">8</option>
+      <option value="12">12</option>
+      <option value="16">16</option>
+      <option value="24">24</option>
+    </select>
+  </div>
+  }
+</div>
+}
+

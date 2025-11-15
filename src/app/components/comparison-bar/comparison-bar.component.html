@@ -1,0 +1,54 @@
+@if (selectedCities.length > 0) {
+<div class="comparison-bar">
+  <div class="comparison-bar__content">
+    <div class="comparison-bar__header">
+      <div class="comparison-bar__title">
+        <span class="material-icons">compare_arrows</span>
+        <span>{{ 'comparison.selected' | translate: {count: getSelectedCount()} }}</span>
+      </div>
+      <div class="comparison-bar__max">
+        {{ 'comparison.maxReached' | translate: {max: 4} }}
+      </div>
+    </div>
+
+    <div class="comparison-bar__cities">
+      @for (city of selectedCities; track city.id) {
+        <div class="comparison-bar__city-item">
+          <div class="comparison-bar__city-info">
+            <span class="comparison-bar__city-name">{{ city.city }}</span>
+          </div>
+          <button
+            class="comparison-bar__remove-btn"
+            (click)="removeCity(city.id)"
+            [attr.aria-label]="'comparison.remove' | translate: {city: city.city}"
+            type="button"
+          >
+            <span class="material-icons">close</span>
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="comparison-bar__actions">
+      <button
+        class="comparison-bar__btn comparison-bar__btn--primary"
+        (click)="compareNow()"
+        [disabled]="!canCompare()"
+        type="button"
+      >
+        <span class="material-icons">compare_arrows</span>
+        <span>{{ 'comparison.compareNow' | translate }}</span>
+      </button>
+      <button
+        class="comparison-bar__btn comparison-bar__btn--secondary"
+        (click)="clearAll()"
+        type="button"
+      >
+        <span class="material-icons">clear_all</span>
+        <span>{{ 'comparison.clearAll' | translate }}</span>
+      </button>
+    </div>
+  </div>
+</div>
+}
+

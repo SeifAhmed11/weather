@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--transition-theme);
+}
+
+html[dir="rtl"],
+html[lang="ar"],
+body[dir="rtl"],
+body[lang="ar"] {
+  font-family: 'Amiri', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+}
+
+html[dir="rtl"] *:not(.material-icons):not([class*="icon"]),
+html[lang="ar"] *:not(.material-icons):not([class*="icon"]),
+body[dir="rtl"] *:not(.material-icons):not([class*="icon"]),
+body[lang="ar"] *:not(.material-icons):not([class*="icon"]) {
+  font-family: inherit;
+}
+
+.material-icons {
+  font-family: 'Material Icons' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="light"] {
+  --bg-gradient-start: #667eea;
+  --bg-gradient-end: #764ba2;
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --card-bg-solid: rgba(255, 255, 255, 0.95);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-tertiary: rgba(255, 255, 255, 0.7);
+  --border-color: rgba(255, 255, 255, 0.2);
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(102, 126, 234, 0.3);
+  --input-bg: rgba(255, 255, 255, 0.1);
+  --input-border: rgba(255, 255, 255, 0.2);
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+  --modal-bg: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-gradient-start: #0F172A;
+  --bg-gradient-end: #1E293B;
+  --card-bg: rgba(30, 41, 59, 0.6);
+  --card-bg-solid: rgba(30, 41, 59, 0.8);
+  --text-primary: #F9FAFB;
+  --text-secondary: #D1D5DB;
+  --text-tertiary: rgba(209, 213, 219, 0.7);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-hover: rgba(102, 126, 234, 0.4);
+  --input-bg: rgba(30, 41, 59, 0.6);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --modal-overlay: rgba(0, 0, 0, 0.85);
+  --modal-bg: rgba(30, 41, 59, 0.9);
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  transition: var(--transition-theme);
+
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &[data-theme="dark"]::before {
+    opacity: 0.3;
+  }
+}
+
+app-root {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--input-bg);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: var(--text-tertiary);
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .weather-list__header-right,
+  .weather-list__controls,
+  .pagination,
+  .weather-card__actions,
+  .export-share,
+  .dark-mode-toggle,
+  .language-switcher {
+    display: none !important;
+  }
+
+  .weather-list__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    page-break-inside: avoid;
+  }
+
+  .weather-card {
+    page-break-inside: avoid;
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    color: black !important;
+  }
+
+  .weather-card__city-name,
+  .weather-card__temp-value {
+    color: black !important;
+  }
+}
+

@@ -1,0 +1,14 @@
+<div class="language-switcher">
+  @for (lang of languages; track lang.code) {
+    <button
+      (click)="switchLanguage(lang.code)"
+      class="language-btn"
+      [class.active]="currentLang === lang.code"
+      [attr.aria-label]="'Switch to ' + lang.name"
+      type="button"
+    >
+      <span class="language-name">{{ lang.name }}</span>
+    </button>
+  }
+</div>
+

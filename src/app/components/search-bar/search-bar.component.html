@@ -1,0 +1,23 @@
+<div class="search-bar">
+  <div class="search-bar__container">
+    <span class="material-icons search-bar__icon">search</span>
+    <input
+      type="text"
+      [formControl]="searchControl"
+      class="search-bar__input"
+      [placeholder]="'weather.search.placeholder' | translate"
+      [attr.aria-label]="'weather.search.ariaLabel' | translate"
+    />
+    @if (searchControl.value) {
+      <button
+        type="button"
+        class="search-bar__clear"
+        (click)="clearSearch()"
+        [attr.aria-label]="'weather.search.clearAriaLabel' | translate"
+      >
+        <span class="material-icons">close</span>
+      </button>
+    }
+  </div>
+</div>
+

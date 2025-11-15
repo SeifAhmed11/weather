@@ -1,0 +1,141 @@
+<div class="weather-list">
+  <div class="weather-list__header">
+    <div class="weather-list__header-content">
+      <div class="weather-list__header-left">
+        <app-language-switcher></app-language-switcher>
+      </div>
+      <div class="weather-list__header-center">
+        <h1 class="weather-list__title">
+          <span class="material-icons weather-list__title-icon">cloud</span>
+          {{ 'weather.dashboard.title' | translate }}
+        </h1>
+        <p class="weather-list__subtitle">{{ 'weather.dashboard.subtitle' | translate }}</p>
+      </div>
+      <div class="weather-list__header-right">
+        <app-export-share
+          (exportPDF)="onExportPDF()"
+          (exportCSV)="onExportCSV()"
+          (print)="onPrint()"
+        ></app-export-share>
+        <app-dark-mode-toggle></app-dark-mode-toggle>
+      </div>
+    </div>
+  </div>
+
+  <div class="weather-list__controls">
+    <div class="weather-list__control-group weather-list__control-group--search">
+      <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
+    </div>
+    
+    <div class="weather-list__control-group">
+      <app-date-picker
+        [selectedDate]="selectedDate"
+        [availableDates]="availableDates"
+        (dateChange)="onDateChange($event)"
+      ></app-date-picker>
+    </div>
+    
+    <div class="weather-list__filter-tabs">
+      @if (showFavoritesOnly) {
+        <button
+          class="weather-list__filter-tab"
+          [class.weather-list__filter-tab--active]="!showFavoritesOnly"
+          (click)="toggleFavoritesFilter()"
+          type="button"
+        >
+          <span class="material-icons">public</span>
+          <span>{{ 'favorites.showAll' | translate }}</span>
+        </button>
+      }
+      <button
+        class="weather-list__filter-tab"
+        [class.weather-list__filter-tab--active]="showFavoritesOnly"
+        (click)="toggleFavoritesFilter()"
+        type="button"
+      >
+        <span class="material-icons">star</span>
+        <span>{{ 'favorites.showOnly' | translate }}</span>
+        @if (getFavoriteCount() > 0) {
+          <span class="weather-list__filter-badge">{{ getFavoriteCount() }}</span>
+        }
+      </button>
+    </div>
+    
+    <div class="weather-list__control-group">
+      <app-temperature-toggle
+        [currentUnit]="temperatureUnit"
+        (unitChange)="onUnitChange($event)"
+      ></app-temperature-toggle>
+    </div>
+  </div>
+
+  <div class="weather-list__content">
+    @if (loadingService.isLoading$ | async) {
+      <div class="weather-list__grid">
+        @for (i of [1,2,3,4,5,6]; track i) {
+          <app-weather-card-skeleton></app-weather-card-skeleton>
+        }
+      </div>
+    }
+
+    @if (!(loadingService.isLoading$ | async) && filteredCities.length === 0 && !showFavoritesOnly) {
+      <div class="weather-list__empty">
+        <span class="material-icons weather-list__empty-icon">search_off</span>
+        <p class="weather-list__empty-message">{{ 'weather.dashboard.noResults' | translate }}</p>
+        <p class="weather-list__empty-hint">{{ 'weather.dashboard.noResultsHint' | translate }}</p>
+      </div>
+    }
+
+    @if (!(loadingService.isLoading$ | async) && filteredCities.length === 0 && showFavoritesOnly) {
+      <div class="weather-list__empty weather-list__empty--favorites">
+        <span class="material-icons weather-list__empty-icon">star_border</span>
+        <p class="weather-list__empty-message">{{ 'favorites.emptyTitle' | translate }}</p>
+        <p class="weather-list__empty-hint">{{ 'favorites.emptyMessage' | translate }}</p>
+      </div>
+    }
+
+    @if (!(loadingService.isLoading$ | async) && filteredCities.length > 0) {
+      <div class="weather-list__grid">
+        @for (city of paginatedCities; track city.id) {
+          <app-weather-card
+            [city]="city"
+            [selectedDate]="selectedDate"
+            [temperatureUnit]="temperatureUnit"
+            (cardClicked)="onCardClick($event)"
+            (shareClicked)="onShareCard($event)"
+            (exportImageClicked)="onExportCardImage($event)"
+            (favoriteToggled)="onFavoriteToggle($event)"
+          ></app-weather-card>
+        }
+      </div>
+    }
+  </div>
+
+  @if (!(loadingService.isLoading$ | async) && filteredCities.length > itemsPerPage) {
+    <app-pagination
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      [totalItems]="filteredCities.length"
+      [itemsPerPage]="itemsPerPage"
+      [startIndex]="paginationResult?.startIndex || 0"
+      [endIndex]="paginationResult?.endIndex || 0"
+      (pageChange)="onPageChange($event)"
+      (itemsPerPageChange)="onItemsPerPageChange($event)"
+    ></app-pagination>
+  }
+
+      <app-weather-detail-modal
+        [city]="selectedCity"
+        [isOpen]="isModalOpen"
+        [temperatureUnit]="temperatureUnit"
+        [selectedDate]="selectedDate"
+        (closeModal)="closeModal()"
+      ></app-weather-detail-modal>
+
+      <app-comparison-bar></app-comparison-bar>
+      <app-comparison-modal
+        [temperatureUnit]="temperatureUnit"
+        [selectedDate]="selectedDate"
+      ></app-comparison-modal>
+    </div>
+

@@ -1,0 +1,9 @@
+<div class="temperature-toggle">
+  <span class="temperature-toggle__label">{{ 'weather.temperature.label' | translate }}</span>
+  <div class="temperature-toggle__switch" (click)="toggleUnit()" [attr.aria-label]="(currentUnit === 'celsius' ? 'weather.temperature.switchToFahrenheit' : 'weather.temperature.switchToCelsius') | translate">
+    <span class="temperature-toggle__option" [class.active]="currentUnit === 'celsius'">°C</span>
+    <span class="temperature-toggle__option" [class.active]="currentUnit === 'fahrenheit'">°F</span>
+    <span class="temperature-toggle__slider" [class.slider-right]="currentUnit === 'fahrenheit'"></span>
+  </div>
+</div>
+

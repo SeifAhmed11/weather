@@ -1,0 +1,55 @@
+<div class="toast-container">
+  @for (notification of notifications; track notification.id) {
+    <div
+      class="toast"
+      [class.toast-error]="notification.type === 'error'"
+      [class.toast-success]="notification.type === 'success'"
+      [class.toast-warning]="notification.type === 'warning'"
+      [class.toast-info]="notification.type === 'info'"
+      [@slideIn]
+    >
+      <div class="toast-header">
+        <span class="material-icons toast-icon">{{ getIcon(notification.type) }}</span>
+        <span class="toast-title">{{ getTitle(notification.type) | translate }}</span>
+        <button
+          class="toast-close"
+          (click)="dismiss(notification.id)"
+          [attr.aria-label]="'ERRORS.ACTIONS.CLOSE' | translate"
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="toast-body">
+        {{ notification.message | translate }}
+      </div>
+
+      @if (notification.actions && notification.actions.length > 0) {
+        <div class="toast-actions">
+          @for (action of notification.actions; track action.label) {
+            <button
+              class="toast-action-btn"
+              [class.toast-action-btn--primary]="action.primary"
+              [class.toast-action-btn--secondary]="!action.primary"
+              (click)="action.callback(); dismiss(notification.id)"
+              type="button"
+            >
+              {{ action.label | translate }}
+            </button>
+          }
+        </div>
+      }
+
+      @if (notification.autoDismiss) {
+        <div class="toast-progress">
+          <div
+            class="progress-bar"
+            [style.animation-duration]="(notification.duration || 5000) + 'ms'"
+          ></div>
+        </div>
+      }
+    </div>
+  }
+</div>
+

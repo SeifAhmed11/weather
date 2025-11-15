@@ -1,0 +1,75 @@
+<div 
+  class="weather-card" 
+  [class]="'weather-card--' + getTemperatureColor(getCurrentForecast().temperatureCelsius)"
+  [class.weather-card--selected]="isSelected"
+  [class.weather-card--disabled]="!canSelect && !isSelected"
+  [style.background]="getWeatherBackground(getCurrentForecast().temperatureCelsius)"
+  (click)="onCardClick($event)"
+  #cardElement
+>
+  <div class="weather-card__selection">
+    <label class="weather-card__checkbox-label" (click)="$event.stopPropagation()">
+      <input
+        type="checkbox"
+        class="weather-card__checkbox"
+        [checked]="isSelected"
+        [disabled]="!canSelect && !isSelected"
+        (change)="onCompareToggle($event)"
+        [attr.aria-label]="('comparison.' + (isSelected ? 'remove' : 'add')) | translate: {city: city.city}"
+      />
+      <span class="weather-card__checkmark"></span>
+    </label>
+  </div>
+  <div class="weather-card__actions">
+    <button
+      class="weather-card__action-btn weather-card__favorite-btn"
+      [class.weather-card__favorite-btn--active]="isFavorite"
+      [class.weather-card__favorite-btn--animating]="isAnimating"
+      (click)="onFavoriteClick($event)"
+      [attr.aria-label]="(isFavorite ? 'favorites.remove' : 'favorites.add') | translate"
+      [attr.aria-pressed]="isFavorite"
+      type="button"
+    >
+      <span class="material-icons">{{ isFavorite ? 'star' : 'star_border' }}</span>
+    </button>
+    <button
+      class="weather-card__action-btn"
+      (click)="onShareClick($event)"
+      [attr.aria-label]="'share.title' | translate"
+      type="button"
+    >
+      <span class="material-icons">share</span>
+    </button>
+    <button
+      class="weather-card__action-btn"
+      (click)="onExportImageClick($event)"
+      [attr.aria-label]="'export.screenshot' | translate"
+      type="button"
+    >
+      <span class="material-icons">camera_alt</span>
+    </button>
+  </div>
+  <div class="weather-card__header">
+    <h3 class="weather-card__city-name">{{ city.city }}</h3>
+    <span class="weather-card__icon material-icons">{{ getWeatherIcon(getCurrentForecast().temperatureCelsius) }}</span>
+  </div>
+  
+  <div class="weather-card__temperature">
+    <span class="weather-card__temp-value">
+      {{ getFormattedTemperature() }}
+    </span>
+  </div>
+  
+  <div class="weather-card__details">
+    <div class="weather-card__detail-item">
+      <span class="material-icons weather-card__detail-icon">water_drop</span>
+      <span class="weather-card__detail-value">{{ getCurrentForecast().humidity }}%</span>
+    </div>
+    <div class="weather-card__detail-item">
+      <span class="material-icons weather-card__detail-icon">calendar_today</span>
+      <span class="weather-card__detail-value">{{ selectedDate }}</span>
+    </div>
+  </div>
+  <div class="weather-card__click-hint">{{ 'weather.card.clickForDetails' | translate }}</div>
+</div>
+

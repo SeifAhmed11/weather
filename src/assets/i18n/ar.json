@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "retry": "إعادة المحاولة",
+    "close": "إغلاق",
+    "search": "بحث",
+    "clear": "مسح",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "view": "عرض",
+    "details": "التفاصيل"
+  },
+  "weather": {
+    "dashboard": {
+      "title": "لوحة تحكم الطقس",
+      "subtitle": "عرض حالة الطقس لجميع المدن",
+      "loading": "جاري تحميل بيانات الطقس...",
+      "error": "فشل تحميل بيانات الطقس",
+      "errorMessage": "تعذر جلب معلومات الطقس. يرجى المحاولة مرة أخرى لاحقاً.",
+      "noResults": "لا توجد نتائج",
+      "noResultsHint": "حاول البحث بكلمات مختلفة",
+      "clickForDetails": "انقر للتفاصيل"
+    },
+    "search": {
+      "placeholder": "ابحث عن مدينة...",
+      "ariaLabel": "ابحث عن مدينة",
+      "clearAriaLabel": "مسح البحث"
+    },
+    "datePicker": {
+      "label": "اختر التاريخ",
+      "ariaLabel": "اختر التاريخ لعرض الطقس"
+    },
+    "temperature": {
+      "label": "الوحدة:",
+      "celsius": "مئوية",
+      "fahrenheit": "فهرنهايت",
+      "switchToCelsius": "التبديل إلى المئوية",
+      "switchToFahrenheit": "التبديل إلى الفهرنهايت",
+      "unit": {
+        "celsius": "°م",
+        "fahrenheit": "°ف"
+      }
+    },
+    "card": {
+      "humidity": "الرطوبة",
+      "date": "التاريخ",
+      "clickForDetails": "انقر للتفاصيل"
+    },
+    "modal": {
+      "closeAriaLabel": "إغلاق النافذة",
+      "humidity": "الرطوبة:",
+      "temperatureForecast": "توقعات الحرارة",
+      "dailyBreakdown": "التفاصيل اليومية"
+    },
+    "darkMode": {
+      "light": "فاتح",
+      "dark": "داكن",
+      "switchToLight": "التبديل إلى الوضع الفاتح",
+      "switchToDark": "التبديل إلى الوضع الداكن"
+    }
+  },
+  "pagination": {
+    "showing": "عرض {{start}} - {{end}} من {{total}} مدينة",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "صفحة",
+    "goToPage": "الانتقال إلى صفحة {{page}}",
+    "itemsPerPage": "عدد العناصر في الصفحة",
+    "firstPage": "الصفحة الأولى",
+    "lastPage": "الصفحة الأخيرة"
+  },
+  "export": {
+    "title": "تصدير",
+    "pdf": "تصدير PDF",
+    "csv": "تصدير CSV",
+    "screenshot": "لقطة شاشة",
+    "print": "طباعة",
+    "share": "مشاركة",
+    "copyLink": "نسخ الرابط",
+    "generating": "جاري الإنشاء...",
+    "success": "تم التصدير بنجاح!",
+    "failed": "فشل التصدير",
+    "downloading": "جاري التحميل..."
+  },
+  "share": {
+    "title": "مشاركة الطقس",
+    "viaEmail": "مشاركة عبر البريد",
+    "copyText": "نسخ كنص",
+    "copied": "تم النسخ!",
+    "notSupported": "المشاركة غير مدعومة في هذا المتصفح"
+  },
+  "comparison": {
+    "title": "مقارنة المدن",
+    "select": "اختر مدناً للمقارنة",
+    "selected": "{{count}} مدن محددة",
+    "maxReached": "الحد الأقصى {{max}} مدن",
+    "add": "إضافة للمقارنة",
+    "remove": "إزالة من المقارنة",
+    "compareNow": "قارن الآن",
+    "clearAll": "مسح الكل",
+    "temperatureChart": "مقارنة درجات الحرارة",
+    "humidityChart": "مقارنة الرطوبة",
+    "comparisonTable": "المقارنة التفصيلية",
+    "insights": "الرؤى والتحليل",
+    "hottest": "الأكثر حرارة",
+    "coolest": "الأكثر برودة",
+    "mostHumid": "الأكثر رطوبة",
+    "leastHumid": "الأقل رطوبة",
+    "tempRange": "نطاق الحرارة",
+    "average": "المتوسط",
+    "back": "العودة للوحة الرئيسية",
+    "exportComparison": "تصدير المقارنة",
+    "noSelection": "اختر مدينتين على الأقل للمقارنة",
+    "city": "المدينة",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "status": "الحالة",
+    "date": "التاريخ"
+  },
+  "favorites": {
+    "title": "المفضلة",
+    "add": "إضافة للمفضلة",
+    "remove": "إزالة من المفضلة",
+    "added": "تمت الإضافة للمفضلة!",
+    "removed": "تمت الإزالة من المفضلة",
+    "showOnly": "عرض المفضلة فقط",
+    "showAll": "عرض جميع المدن",
+    "count": "{{count}} مفضلة",
+    "emptyTitle": "لا توجد مفضلة بعد",
+    "emptyMessage": "انقر على أيقونة النجمة لحفظ أي مدينة هنا",
+    "clearAll": "مسح جميع المفضلة",
+    "clearConfirm": "إزالة جميع المفضلة؟",
+    "maxReached": "تم الوصول للحد الأقصى {{max}} مفضلة",
+    "manage": "إدارة المفضلة",
+    "sortBy": "ترتيب حسب",
+    "recent": "المضافة حديثاً",
+    "alphabetical": "أبجدياً",
+    "hottest": "الأكثر حرارة",
+    "coolest": "الأكثر برودة",
+    "custom": "ترتيب مخصص",
+    "stats": "إحصائيات المفضلة",
+    "browse": "تصفح المدن"
+  },
+  "ERRORS": {
+    "TITLE": {
+      "ERROR": "خطأ",
+      "SUCCESS": "نجح",
+      "WARNING": "تحذير",
+      "INFO": "معلومات"
+    },
+    "NETWORK": {
+      "NO_CONNECTION": "لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة.",
+      "OFFLINE": "أنت غير متصل حالياً",
+      "ONLINE": "عدت للاتصال بالإنترنت!",
+      "TIMEOUT": "استغرق الطلب وقتاً طويلاً. يرجى المحاولة مرة أخرى."
+    },
+    "SERVER": {
+      "UNAVAILABLE": "الخادم غير متاح مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.",
+      "ERROR_500": "خطأ في الخادم الداخلي",
+      "ERROR_502": "بوابة سيئة",
+      "ERROR_503": "الخدمة غير متاحة",
+      "ERROR_504": "انتهت مهلة البوابة"
+    },
+    "CLIENT": {
+      "BAD_REQUEST": "طلب غير صالح. يرجى المحاولة مرة أخرى.",
+      "UNAUTHORIZED": "انتهت الجلسة. يرجى تحديث الصفحة.",
+      "FORBIDDEN": "ليس لديك إذن للوصول إلى هذا.",
+      "NOT_FOUND": "البيانات المطلوبة غير موجودة.",
+      "TOO_MANY_REQUESTS": "طلبات كثيرة جداً. يرجى المحاولة مرة أخرى لاحقاً."
+    },
+    "UNKNOWN": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+    "ACTIONS": {
+      "RETRY": "إعادة المحاولة",
+      "DISMISS": "إغلاق",
+      "REFRESH": "تحديث",
+      "CLOSE": "إغلاق"
+    },
+    "RETRY_INFO": "جاري إعادة المحاولة ({{attempt}} من {{max}})"
+  }
+}
+

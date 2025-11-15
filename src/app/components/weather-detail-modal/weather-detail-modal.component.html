@@ -1,0 +1,74 @@
+@if (isOpen && city) {
+<div 
+  class="modal-overlay" 
+  [class.modal-overlay--open]="isOpen"
+  (click)="onBackdropClick($event)"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button class="modal-close" (click)="onCloseClick()" [attr.aria-label]="'weather.modal.closeAriaLabel' | translate">
+      <span class="material-icons">close</span>
+    </button>
+
+    <div class="modal-header">
+      <h2 class="modal-city-name">
+        <span class="material-icons modal-city-icon">location_city</span>
+        {{ city.city }}
+      </h2>
+      <p class="modal-date">
+        <span class="material-icons">calendar_today</span>
+        {{ getFormattedDate(getCurrentDateString()) }}
+      </p>
+    </div>
+
+    <div class="modal-main-info">
+      <div class="modal-temperature">
+        <span class="modal-temp-value">
+          {{ getFormattedTemperature(getCurrentTemperature()) }}
+        </span>
+        <div class="modal-humidity">
+          <span class="material-icons">water_drop</span>
+          <span>{{ 'weather.modal.humidity' | translate }} {{ getCurrentHumidity() }}%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-chart-section">
+      <h3 class="modal-section-title">
+        <span class="material-icons">show_chart</span>
+        {{ 'weather.modal.temperatureForecast' | translate }}
+      </h3>
+      <div class="chart-container">
+        <canvas #chartCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="modal-daily-breakdown">
+      <h3 class="modal-section-title">
+        <span class="material-icons">calendar_view_week</span>
+        {{ 'weather.modal.dailyBreakdown' | translate }}
+      </h3>
+      <div class="daily-list">
+        @for (forecast of city.forecast; track forecast.date; let i = $index) {
+          <div 
+            class="daily-item" 
+            [class.daily-item--even]="i % 2 === 0"
+          >
+            <div class="daily-date">
+              {{ getFormattedDate(forecast.date) }}
+            </div>
+            <div class="daily-weather">
+              <span class="material-icons daily-icon">{{ getWeatherIcon(forecast.temperatureCelsius) }}</span>
+              <span class="daily-temp">{{ getFormattedTemperature(temperatureUnit === 'celsius' ? forecast.temperatureCelsius : forecast.temperatureFahrenheit) }}</span>
+            </div>
+            <div class="daily-humidity">
+              <span class="material-icons">water_drop</span>
+              <span>{{ forecast.humidity }}%</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+}
+

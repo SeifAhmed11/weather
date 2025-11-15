@@ -1,0 +1,17 @@
+<div class="date-picker">
+  <label class="date-picker__label" for="date-input">
+    <span class="material-icons date-picker__icon">calendar_today</span>
+    <span class="date-picker__label-text">{{ 'weather.datePicker.label' | translate }}</span>
+  </label>
+  <input
+    id="date-input"
+    type="date"
+    [value]="selectedDate"
+    [min]="availableDates.length > 0 ? availableDates[0] : ''"
+    [max]="availableDates.length > 0 ? availableDates[availableDates.length - 1] : ''"
+    (change)="onDateChange($event)"
+    class="date-picker__input"
+    [attr.aria-label]="'weather.datePicker.ariaLabel' | translate"
+  />
+</div>
+

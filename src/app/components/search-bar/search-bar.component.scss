@@ -1,0 +1,131 @@
+.search-bar {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.search-bar__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 0 20px;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: var(--transition-theme), all 0.3s ease;
+  border: 1px solid var(--input-border);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: rgba(102, 126, 234, 0.6);
+    box-shadow: 0 4px 30px var(--shadow-hover),
+                0 0 15px var(--shadow-hover);
+    transform: translateY(-2px);
+    background: var(--card-bg);
+  }
+}
+
+.search-bar__icon {
+  color: var(--text-tertiary);
+  font-size: 24px;
+  margin-left: 8px;
+  margin-right: 0;
+  transition: var(--transition-theme);
+  flex-shrink: 0;
+
+  [dir="rtl"] & {
+    margin-left: 0;
+    margin-right: 8px;
+  }
+}
+
+.search-bar__container:focus-within .search-bar__icon {
+  color: #667eea;
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 16px 0;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  transition: var(--transition-theme);
+  width: 100%;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--text-tertiary);
+  }
+}
+
+.search-bar__clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition-theme), all 0.2s ease;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  margin-left: 4px;
+  margin-right: 0;
+
+  [dir="rtl"] & {
+    margin-left: 0;
+    margin-right: 4px;
+  }
+
+  &:hover {
+    background: var(--input-bg);
+    color: var(--text-primary);
+  }
+
+  .material-icons {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-bar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .search-bar__container {
+    padding: 0 16px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .search-bar__input {
+    padding: 14px 0;
+    font-size: 15px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .search-bar__icon {
+    font-size: 20px;
+    margin-left: 4px;
+    margin-right: 0;
+
+    [dir="rtl"] & {
+      margin-left: 0;
+      margin-right: 4px;
+    }
+  }
+}
+
